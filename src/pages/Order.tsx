@@ -20,6 +20,7 @@ const Order = () => {
     address: '',
     comment: ''
   });
+  
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('uz-UZ').format(price) + ' so\'m';

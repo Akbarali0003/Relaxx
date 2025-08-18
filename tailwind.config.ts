@@ -1,9 +1,16 @@
-
 import type { Config } from "tailwindcss";
 
 export default {
 	
-	darkMode: ["class"],
+		extend: {
+		  fontFamily: {
+			sans: ['Inter', 'sans-serif'], // o'zing xohlagan font nomini yoz
+			serif: ['Merriweather', 'serif'],
+			mono: ['Fira Code', 'monospace'],
+		  },
+		},
+	    
+	darkMode: 'class', // ✅ To'g'rilandi
 	content: [
 		"./pages/**/*.{ts,tsx}",
 		"./components/**/*.{ts,tsx}",
@@ -86,85 +93,39 @@ export default {
 			},
 			keyframes: {
 				'accordion-down': {
-					from: {
-						height: '0'
-					},
-					to: {
-						height: 'var(--radix-accordion-content-height)'
-					}
+					from: { height: '0' },
+					to: { height: 'var(--radix-accordion-content-height)' }
 				},
 				'accordion-up': {
-					from: {
-						height: 'var(--radix-accordion-content-height)'
-					},
-					to: {
-						height: '0'
-					}
+					from: { height: 'var(--radix-accordion-content-height)' },
+					to: { height: '0' }
 				},
 				'fade-in': {
-					'0%': {
-						opacity: '0',
-						transform: 'translateY(30px)'
-					},
-					'100%': {
-						opacity: '1',
-						transform: 'translateY(0)'
-					}
+					'0%': { opacity: '0', transform: 'translateY(30px)' },
+					'100%': { opacity: '1', transform: 'translateY(0)' }
 				},
 				'slide-up': {
-					'0%': {
-						transform: 'translateY(100%)',
-						opacity: '0'
-					},
-					'100%': {
-						transform: 'translateY(0)',
-						opacity: '1'
-					}
+					'0%': { transform: 'translateY(100%)', opacity: '0' },
+					'100%': { transform: 'translateY(0)', opacity: '1' }
 				},
 				'bounce-in': {
-					'0%': {
-						transform: 'scale(0.3)',
-						opacity: '0'
-					},
-					'50%': {
-						transform: 'scale(1.05)'
-					},
-					'70%': {
-						transform: 'scale(0.9)'
-					},
-					'100%': {
-						opacity: '1',
-						transform: 'scale(1)'
-					}
+					'0%': { transform: 'scale(0.3)', opacity: '0' },
+					'50%': { transform: 'scale(1.05)' },
+					'70%': { transform: 'scale(0.9)' },
+					'100%': { opacity: '1', transform: 'scale(1)' }
 				},
 				'gradient-flow': {
-					'0%, 100%': { 
-						backgroundPosition: '0% 50%' 
-					},
-					'50%': { 
-						backgroundPosition: '100% 50%' 
-					}
+					'0%, 100%': { backgroundPosition: '0% 50%' },
+					'50%': { backgroundPosition: '100% 50%' }
 				},
 				'floating': {
-					'0%, 100%': { 
-						transform: 'translateY(0px) rotate(0deg)' 
-					},
-					'33%': { 
-						transform: 'translateY(-10px) rotate(1deg)' 
-					},
-					'66%': { 
-						transform: 'translateY(-5px) rotate(-1deg)' 
-					}
+					'0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+					'33%': { transform: 'translateY(-10px) rotate(1deg)' },
+					'66%': { transform: 'translateY(-5px) rotate(-1deg)' }
 				},
 				'pulse-glow': {
-					'0%, 100%': { 
-						boxShadow: '0 0 20px rgba(255, 123, 0, 0.3)',
-						transform: 'scale(1)'
-					},
-					'50%': { 
-						boxShadow: '0 0 40px rgba(255, 123, 0, 0.6)',
-						transform: 'scale(1.02)'
-					}
+					'0%, 100%': { boxShadow: '0 0 20px rgba(255, 123, 0, 0.3)', transform: 'scale(1)' },
+					'50%': { boxShadow: '0 0 40px rgba(255, 123, 0, 0.6)', transform: 'scale(1.02)' }
 				}
 			},
 			animation: {

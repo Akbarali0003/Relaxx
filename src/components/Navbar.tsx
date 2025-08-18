@@ -1,71 +1,85 @@
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { Moon, Sun } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isLightMode, setIsLightMode] = useState(false); // bosilganda oq bo‘ladi
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // darkmode class toggle qilish
-  useEffect(() => {
-    if (isLightMode) {
-      document.documentElement.classList.add('light-mode');
-    } else {
-      document.documentElement.classList.remove('light-mode');
-    }
-  }, [isLightMode]);
+  const menuItems = [
+    { path: '/about', label: 'Biz haqimizda' },
+    { path: '/news', label: 'Yangiliklar' },
+    { path: '/location', label: 'Lokatsiya' },
+    { path: '/signin', label: 'Sign In' },
+    { path: '/xizmatlar', label: 'Xizmatlar' },
+    { path: '/faq', label: 'FAQ' },
+  ];
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled
-        ? 'backdrop-blur-xl shadow-2xl'
-        : 'bg-transparent'
-        }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all h-[85px] duration-500 ${
+        isScrolled ? 'backdrop-blur-xl shadow-2xl' : 'bg-transparent'
+      }`}
     >
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          {/* Logo */}
-          <Link
-            to="/"
-            className="text-3xl font-bold gradient-text hover:scale-110 transition-all duration-500 flex items-center gap-3 group"
-          >
-            <span className="text-shadow-glow">Relax Cafe</span>
-          </Link>
+      <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+        {/* Logo */}
+        <Link
+          to="/"
+          className="text-3xl font-bold gradient-text hover:scale-110 transition-all duration-500"
+        >
+          Relax Cafe
+        </Link>
 
-          {/* Dark Mode Toggle Button */}
-          <button
-            onClick={() => setIsLightMode(!isLightMode)}
-            className="text-orange-500 p-2 rounded-lg hover:bg-orange-100 transition-all duration-300"
-          >
-            {isLightMode ? <Sun size={24} /> : <Moon size={24} />}
-          </button>
-        </div>
+        {/* Desktop menu */}
+        <ul className="hidden md:flex items-center gap-6 text-lg font-semibold">
+          {menuItems.map((item, idx) => (
+            <li key={idx}>
+              <Link
+                to={item.path}
+                className="hover:text-orange-500 transition"
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
 
-        <div className="mt-2">
-          <h1
-            className="text-lg font-semibold"
-            style={{ color: 'rgba(238, 162, 90, 0.94)' }}
-          >
-            Developed by{' '}
-            <a
-              href="https://t.me/Akbarali_070"
-              className="hover:underline text-blue-500 font-semibold"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Akbarali
-            </a>
-          </h1>
-        </div>
+        {/* Mobile menu button */}
+        <button
+          className="md:hidden p-2 rounded hover:bg-gray-800 transition"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X size={26} /> : <Menu size={26} />}
+        </button>
+      </div>
+
+      {/* Mobile menu - slide down */}
+      <div
+        className={`md:hidden bg-gray-900 text-white overflow-hidden transition-all duration-500 ease-in-out ${
+          open ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+        }`}
+      >
+        <ul className="flex flex-col space-y-4 px-6 py-4">
+          {menuItems.map((item, idx) => (
+            <li key={idx}>
+              <Link
+                to={item.path}
+                onClick={() => setOpen(false)}
+                className="block hover:text-orange-400 transition"
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </nav>
   );
